@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Pediacrítica;Instituto;;;
+FN;CHARSET=UTF-8:Pediacrítica - Urgencias Pediatría 24/7
+ORG;CHARSET=UTF-8:Instituto Pediacrítica® (Hospital Puerta de Hierro Andares)
+TITLE;CHARSET=UTF-8:Urgencias Pediátricas y Hospitalización 24/7
+TEL;TYPE=CELL,VOICE,PREF:+523317693893
+TEL;TYPE=WORK,VOICE:+523312254450
+EMAIL;TYPE=INTERNET,WORK:pediacritica@gmail.com
+URL:https://pediacritica.com/
+ADR;TYPE=WORK;CHARSET=UTF-8:;;Av. Empresarios 150, Puerta de Hierro, Andares;Zapopan;Jalisco;45116;México
+NOTE;CHARSET=UTF-8:Urgencias Pediátricas 24/7 los 365 días (Atención en menos de 10 min). Atención administrativa y facturación: L-V 9:00 a 18:00 hrs.
+END:VCARD

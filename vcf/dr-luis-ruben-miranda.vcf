@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Miranda;Luis Rubén;;Dr.;
+FN;CHARSET=UTF-8:Dr. Luis Rubén Miranda - Instituto Pediacrítica®
+ORG;CHARSET=UTF-8:Instituto Pediacrítica® (Hospital Puerta de Hierro Andares)
+TITLE;CHARSET=UTF-8:Fundador · Pediatría Avanzada 24/7
+TEL;TYPE=CELL,VOICE,PREF:+523317693893
+TEL;TYPE=WORK,VOICE:+523312254450
+EMAIL;TYPE=INTERNET,WORK:pediacritica@gmail.com
+URL:https://pediacritica.com/?perfil=dr-luis-ruben-miranda
+ADR;TYPE=WORK;CHARSET=UTF-8:;;Av. Empresarios 150, Puerta de Hierro, Andares;Zapopan;Jalisco;45116;México
+NOTE;CHARSET=UTF-8:Perfil de cortesía · Fundador de Instituto Pediacrítica®. Urgencias Pediátricas 24/7 en Hospital Puerta de Hierro Andares.
+END:VCARD

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Instituto Pediacrítica">
+  <defs>
+    <linearGradient id="ip-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B3B60"/>
+      <stop offset="100%" stop-color="#082C48"/>
+    </linearGradient>
+    <linearGradient id="ip-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#ip-bg)"/>
+  <rect x="10" y="10" width="100" height="100" rx="23" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <!-- Protective pediatric shield / subtle heart silhouette -->
+  <path d="M60 28 C44 28 32 39 32 54 C32 72 48 84 60 93 C72 84 88 72 88 54 C88 39 76 28 60 28 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Clinical medical cross -->
+  <rect x="52" y="38" width="16" height="44" rx="4" fill="#FFFFFF"/>
+  <rect x="38" y="52" width="44" height="16" rx="4" fill="#FFFFFF"/>
+  <!-- Pediatric heart pulse accent centered inside cross -->
+  <path d="M60 66.2 C60 66.2 51.5 60.8 51.5 55.6 C51.5 53 53.5 51.1 56 51.1 C57.8 51.1 59.3 52.1 60 53.5 C60.7 52.1 62.2 51.1 64 51.1 C66.5 51.1 68.5 53 68.5 55.6 C68.5 60.8 60 66.2 60 66.2 Z" fill="url(#ip-accent)"/>
+</svg>
