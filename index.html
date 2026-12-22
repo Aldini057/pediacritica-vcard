@@ -50,18 +50,17 @@
     </nav>
 
     <main class="container" id="vcard-root">
-      <!-- A. Encabezado (Above the Fold) -->
+      <!-- A. Hero Compacto -->
       <header class="card hero-card">
         <div class="hero-accent-bar" aria-hidden="true"></div>
-
-        <div class="hero-brand">
+        <div class="hero-top">
           <div class="logo-wrap" id="logo-wrap">
             <img
               id="profile-logo"
               src="./assets/logo-placeholder.svg"
               alt="Logotipo de Instituto Pediacrítica"
-              width="76"
-              height="76"
+              width="64"
+              height="64"
               class="profile-logo"
             >
             <div id="profile-monogram" class="profile-monogram" aria-hidden="true" hidden>LRM</div>
@@ -70,13 +69,13 @@
           <p id="profile-role-tag" class="role-pill" hidden></p>
           <h1 id="profile-title" class="profile-title">Instituto Pediacrítica®</h1>
           <p id="profile-subtitle" class="profile-subtitle">
-            Pediatría Avanzada 24/7 · Hospital Puerta de Hierro Andares · Atención en menos de 10 min
+            Pediatría Avanzada 24/7 · Puerta de Hierro Andares · &lt;10 min
           </p>
 
           <a
             id="trust-badge"
             class="trust-badge"
-            href="https://g.page/r/instituto-pediacritica-placeholder/review"
+            href="https://maps.app.goo.gl/jwJ8EQb3ghekxHCu7"
             target="_blank"
             rel="noopener noreferrer"
             data-umami-event="resena-google"
@@ -85,246 +84,235 @@
             <span id="profile-badge">5.0 en Google (+65 reseñas)</span>
           </a>
         </div>
-
-        <a
-          id="btn-save-contact"
-          href="./vcf/pediacritica.vcf"
-          type="text/vcard"
-          download="pediacritica.vcf"
-          class="btn btn-primary btn-hero"
-          data-umami-event="guardar-contacto"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <line x1="19" y1="8" x2="19" y2="14"/>
-            <line x1="22" y1="11" x2="16" y2="11"/>
-          </svg>
-          <span>Guardar Contacto</span>
-        </a>
       </header>
 
-      <!-- B. Jerarquía de Urgencias (Separación Crítica) -->
-      <section class="card emergency-card" aria-labelledby="heading-urgencias">
-        <div class="section-header-inline">
-          <span class="status-dot" aria-hidden="true"></span>
-          <h2 id="heading-urgencias" class="section-kicker emergency-kicker">Atención Inmediata 24/7</h2>
+      <!-- B. Fila Superior Destacada (2 columnas: Urgencias 24/7 + Guardar Contacto) -->
+      <section class="bento-hero-section" aria-label="Acciones principales">
+        <div class="bento-hero-grid">
+          <a
+            id="btn-emergency-call"
+            href="tel:+523317693893"
+            class="bento-hero-tile bento-tile-emergency"
+            data-umami-event="llamar-urgencias"
+          >
+            <span class="live-indicator" aria-hidden="true">
+              <span class="status-dot-light"></span>
+              <span>24/7</span>
+            </span>
+            <svg class="hero-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span class="hero-tile-label">Urgencias 24/7</span>
+            <span id="emergency-phone-display" class="hero-tile-sub">33 1769 3893</span>
+          </a>
+
+          <a
+            id="btn-save-contact"
+            href="./vcf/pediacritica.vcf"
+            type="text/vcard"
+            class="bento-hero-tile bento-tile-save"
+            data-umami-event="guardar-contacto"
+          >
+            <svg class="hero-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/>
+              <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+            <span class="hero-tile-label">Guardar Contacto</span>
+            <span class="hero-tile-sub">Agregar a agenda</span>
+          </a>
         </div>
 
-        <a
-          id="btn-emergency-call"
-          href="tel:+523317693893"
-          class="btn btn-emergency"
-          data-umami-event="llamar-urgencias"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span class="btn-label-stack">
-            <span class="btn-label-main">Urgencias / Llamar 24/7</span>
-            <span id="emergency-phone-display" class="btn-label-sub">33 1769 3893</span>
-          </span>
-        </a>
-
-        <p id="emergency-micro-notice" class="micro-notice">
-          En caso de emergencia vital, llame directamente o acuda de inmediato al área de Urgencias.
-        </p>
-
-        <div class="directions-block">
-          <div class="directions-title">Cómo llegar (Urgencias)</div>
-          <div class="grid-2">
-            <a
-              id="btn-maps"
-              href="https://www.google.com/maps/search/?api=1&query=Hospital+Puerta+de+Hierro+Andares,+Av.+Empresarios+150,+Zapopan,+Jalisco"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-compact btn-outline"
-              data-umami-event="como-llegar-maps"
-            >
-              <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Google Maps</span>
-            </a>
-
-            <a
-              id="btn-waze"
-              href="https://waze.com/ul?q=Hospital%20Puerta%20de%20Hierro%20Andares%2C%20Av.%20Empresarios%20150%2C%20Zapopan%2C%20Jalisco&navigate=yes"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-compact btn-outline"
-              data-umami-event="como-llegar-waze"
-            >
-              <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-              </svg>
-              <span>Waze</span>
+        <div class="phone-copy-bar">
+          <div class="phone-copy-meta">
+            <span class="phone-copy-tag">Urgencias:</span>
+            <a id="phone-inline-link" href="tel:+523317693893" class="phone-inline-link">
+              <strong id="phone-inline-number">33 1769 3893</strong>
             </a>
           </div>
-          <p id="directions-note" class="directions-note">
-            Acceso a Urgencias Pediátricas · Av. Empresarios 150
-          </p>
+          <button
+            type="button"
+            id="btn-copy-phone"
+            class="btn-pill-copy"
+            data-umami-event="copiar-telefono"
+          >
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copiar número</span>
+          </button>
         </div>
       </section>
 
-      <!-- C. Botones de Acción y Modales Interactivos -->
-      <section class="card actions-card" aria-labelledby="heading-acciones">
-        <h2 id="heading-acciones" class="section-heading">Atención y Trámites</h2>
-
-        <div class="action-stack">
-          <!-- 1. WhatsApp Citas y Orientación -->
-          <a
-            id="btn-whatsapp-citas"
-            href="https://wa.me/523317693893?text=Hola%20Instituto%20Pediacr%C3%ADtica%2C%20requiero%20informaci%C3%B3n%20para%20%5Bcita%20%2F%20consulta%20en%20l%C3%ADnea%20nocturna%20%2F%20orientaci%C3%B3n%5D.%20Nombre%20del%20paciente%3A%20___%20Edad%3A%20___"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-whatsapp"
-            data-umami-event="whatsapp-citas"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span class="btn-label-stack">
-              <span class="btn-label-main">WhatsApp Citas y Orientación</span>
-              <span class="btn-label-sub">Citas · Consulta nocturna · Orientación</span>
-            </span>
-          </a>
-
-          <!-- 2. Facturación (CFDI) - Modal -->
+      <!-- C. Cuadrícula Principal de Acciones (App Grid 3×3) -->
+      <section class="app-grid-section" aria-label="Accesos rápidos">
+        <div class="app-grid">
+          <!-- 1. Citas WA -->
           <button
             type="button"
-            id="btn-open-facturacion"
-            class="btn btn-action"
+            id="tile-citas"
+            class="app-tile"
+            data-open-modal="modal-citas"
+            data-umami-event="modal-citas"
+          >
+            <span class="app-tile-icon tone-wa" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <span class="app-tile-label">Citas WA</span>
+          </button>
+
+          <!-- 2. Facturar -->
+          <button
+            type="button"
+            id="tile-facturar"
+            class="app-tile"
             data-open-modal="modal-facturacion"
             data-umami-event="modal-facturacion"
           >
-            <span class="action-icon-box" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="app-tile-icon tone-cfdi" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
                 <line x1="8" y1="13" x2="16" y2="13"/>
                 <line x1="8" y1="17" x2="13" y2="17"/>
               </svg>
             </span>
-            <span class="action-text">
-              <span class="action-title">Facturación (CFDI)</span>
-              <span id="cfdi-hours-label" class="action-meta">Atención administrativa: L–V 9:00 a 18:00 hrs</span>
-            </span>
-            <svg class="icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"/>
-            </svg>
+            <span class="app-tile-label">Facturar</span>
           </button>
 
-          <!-- 3. Informes Médicos (Seguros GMM) - Modal -->
+          <!-- 3. Seguros -->
           <button
             type="button"
-            id="btn-open-seguros"
-            class="btn btn-action"
+            id="tile-seguros"
+            class="app-tile"
             data-open-modal="modal-seguros"
             data-umami-event="modal-seguros"
           >
-            <span class="action-icon-box" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="app-tile-icon tone-seguros" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="M9 12l2 2 4-4"/>
               </svg>
             </span>
-            <span class="action-text">
-              <span class="action-title">Informes Médicos (Seguros GMM)</span>
-              <span id="seguros-hours-label" class="action-meta">Atención administrativa: L–V 9:00 a 18:00 hrs</span>
-            </span>
-            <svg class="icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"/>
-            </svg>
+            <span class="app-tile-label">Seguros</span>
           </button>
 
-          <!-- 4. Enviar Correo + Copiar correo -->
-          <div class="split-action-row">
-            <a
-              id="btn-send-email"
-              href="mailto:pediacritica@gmail.com?subject=Solicitud%20de%20informaci%C3%B3n%20%E2%80%93%20Instituto%20Pediacr%C3%ADtica"
-              class="btn btn-action split-main"
-              data-umami-event="enviar-correo"
-            >
-              <span class="action-icon-box" aria-hidden="true">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </span>
-              <span class="action-text">
-                <span class="action-title">Enviar Correo</span>
-                <span id="email-display" class="action-meta">pediacritica@gmail.com</span>
-              </span>
-            </a>
-
-            <button
-              type="button"
-              id="btn-copy-email"
-              class="btn btn-secondary split-copy"
-              aria-label="Copiar correo electrónico"
-              data-umami-event="copiar-correo"
-            >
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span>Copiar</span>
-            </button>
-          </div>
-
-          <!-- 5. Interconsulta (Soy Pediatra) -->
-          <a
-            id="btn-interconsulta"
-            href="https://wa.me/523317693893?text=Hola%20Direcci%C3%B3n%20de%20Enlace%20de%20Instituto%20Pediacr%C3%ADtica%2C%20soy%20colega%20m%C3%A9dico%20y%20requiero%20interconsulta.%20Nombre%3A%20___%20Especialidad%3A%20___%20Hospital%2FConsultorio%3A%20___"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-action"
-            data-umami-event="interconsulta-pediatra"
+          <!-- 4. Pediatras -->
+          <button
+            type="button"
+            id="tile-pediatras"
+            class="app-tile"
+            data-open-modal="modal-interconsulta"
+            data-umami-event="modal-interconsulta"
           >
-            <span class="action-icon-box" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="app-tile-icon tone-pediatras" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
                 <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
                 <circle cx="20" cy="10" r="2"/>
               </svg>
             </span>
-            <span class="action-text">
-              <span class="action-title">Interconsulta (Soy Pediatra)</span>
-              <span class="action-meta">Enlace médico directo · WhatsApp B2B</span>
-            </span>
-            <svg class="icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"/>
-            </svg>
-          </a>
+            <span class="app-tile-label">Pediatras</span>
+          </button>
 
-          <!-- 6. Déjanos tu Reseña -->
+          <!-- 5. Ubicación -->
           <a
-            id="btn-reviews"
-            href="https://g.page/r/instituto-pediacritica-placeholder/review"
+            id="tile-ubicacion"
+            href="https://maps.app.goo.gl/jwJ8EQb3ghekxHCu7"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-action"
+            class="app-tile"
+            data-umami-event="como-llegar-maps"
+          >
+            <span class="app-tile-icon tone-maps" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span class="app-tile-label">Ubicación</span>
+          </a>
+
+          <!-- 6. Opiniones -->
+          <a
+            id="tile-opiniones"
+            href="https://maps.app.goo.gl/jwJ8EQb3ghekxHCu7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="app-tile"
             data-umami-event="resena-google"
           >
-            <span class="action-icon-box icon-box-star" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+            <span class="app-tile-icon tone-reviews" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
               </svg>
             </span>
-            <span class="action-text">
-              <span class="action-title">Déjanos tu Reseña</span>
-              <span class="action-meta">Comparte tu experiencia en Google</span>
+            <span class="app-tile-label">Opiniones</span>
+          </a>
+
+          <!-- 7. Correo -->
+          <button
+            type="button"
+            id="tile-correo"
+            class="app-tile"
+            data-open-modal="modal-correo"
+            data-umami-event="abrir-correo"
+          >
+            <span class="app-tile-icon tone-mail" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
             </span>
-            <svg class="icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"/>
-            </svg>
+            <span class="app-tile-label">Correo</span>
+          </button>
+
+          <!-- 8. Compartir -->
+          <button
+            type="button"
+            id="tile-compartir"
+            class="app-tile"
+            data-open-modal="modal-qr"
+            data-umami-event="compartir-qr"
+          >
+            <span class="app-tile-icon tone-share" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            <span class="app-tile-label">Compartir</span>
+          </button>
+
+          <!-- 9. Web -->
+          <a
+            id="tile-web"
+            href="https://pediacritica.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="app-tile"
+            data-umami-event="visitar-web"
+          >
+            <span class="app-tile-icon tone-web" aria-hidden="true">
+              <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <span class="app-tile-label">Web</span>
           </a>
         </div>
       </section>
 
-      <!-- D. Acordeones Colapsables (<details> / <summary>) -->
+      <!-- D. Acordeones Compactos (Cerrados por defecto) -->
       <section class="card accordion-card" aria-label="Servicios y subespecialidades">
         <details class="accordion-item">
           <summary class="accordion-summary">
@@ -353,7 +341,7 @@
         <details class="accordion-item">
           <summary class="accordion-summary">
             <span class="accordion-title-wrap">
-              <span class="accordion-title">Subespecialidades en hospitalización</span>
+              <span class="accordion-title">Subespecialidades</span>
               <span id="subspecialties-count" class="count-badge">12</span>
             </span>
             <svg class="icon-sm accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -379,58 +367,9 @@
         </details>
       </section>
 
-      <!-- E. Compartir, QR y Redes -->
-      <section class="card share-card" aria-label="Compartir tarjeta y redes sociales">
-        <div class="grid-2">
-          <button
-            type="button"
-            id="btn-share"
-            class="btn btn-secondary btn-compact"
-            data-umami-event="compartir-tarjeta"
-          >
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-            <span>Compartir Tarjeta</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-open-qr"
-            class="btn btn-secondary btn-compact"
-            data-open-modal="modal-qr"
-            data-umami-event="ver-qr"
-          >
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7"/>
-              <rect x="14" y="3" width="7" height="7"/>
-              <rect x="3" y="14" width="7" height="7"/>
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2M14 19h2v2"/>
-            </svg>
-            <span>Código QR</span>
-          </button>
-        </div>
-
-        <nav class="social-row" aria-label="Sitio web y redes sociales">
-          <a
-            id="link-website"
-            href="https://pediacritica.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-          >
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-            <span>Sitio web</span>
-          </a>
-
+      <!-- E. Redes Sociales y Enlace Demo Compacto -->
+      <section class="compact-links-section" aria-label="Redes sociales">
+        <nav class="social-row">
           <a
             id="link-instagram"
             href="https://instagram.com/pediacritica"
@@ -462,7 +401,7 @@
 
         <div class="demo-switcher">
           <a id="profile-switcher-link" href="./?perfil=dr-luis-ruben-miranda" class="switcher-link">
-            Ver demo Fase 2: Perfil de cortesía del Fundador →
+            Ver demo: Perfil del Fundador →
           </a>
         </div>
       </section>
@@ -497,7 +436,6 @@
         id="btn-save-contact-sticky"
         href="./vcf/pediacritica.vcf"
         type="text/vcard"
-        download="pediacritica.vcf"
         class="btn btn-primary btn-sticky"
         tabindex="-1"
         data-umami-event="guardar-contacto"
@@ -507,13 +445,13 @@
     </div>
   </div>
 
-  <!-- Modal 1: Facturación (CFDI) -->
-  <div id="modal-facturacion" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cfdi-title" hidden>
+  <!-- Modal 1: Citas / Orientación -->
+  <div id="modal-citas" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-citas-title" hidden>
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3 id="modal-cfdi-title" class="modal-title">Facturación (CFDI)</h3>
-          <span id="modal-cfdi-hours" class="hours-pill">Atención administrativa: L–V 9:00 a 18:00 hrs</span>
+          <h3 id="modal-citas-title" class="modal-title">Citas / Orientación</h3>
+          <span class="hours-pill">Respuesta rápida vía WhatsApp</span>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -524,33 +462,81 @@
       </div>
 
       <div class="modal-body">
-        <div class="info-callout">
-          <p id="modal-cfdi-notice">
-            Uso de CFDI por defecto: D01 (Honorarios médicos y gastos hospitalarios). Facturación válida únicamente dentro del mes en curso.
-          </p>
-        </div>
-
-        <form id="form-facturacion" class="modal-form" novalidate>
+        <form id="form-citas" class="modal-form" novalidate>
           <div class="field">
-            <label for="cfdi-patient">Nombre completo del paciente</label>
-            <input type="text" id="cfdi-patient" name="patient" placeholder="Ej. Sofía Hernández López" autocomplete="off">
+            <label for="citas-patient">Nombre del paciente</label>
+            <input type="text" id="citas-patient" name="patient" placeholder="Ej. Sofía Hernández López" autocomplete="off" required>
           </div>
 
           <div class="field">
-            <label for="cfdi-email">Correo electrónico para envío de factura</label>
-            <input type="email" id="cfdi-email" name="email" placeholder="nombre@correo.com" inputmode="email" autocomplete="off">
+            <label for="citas-age">Edad</label>
+            <input type="text" id="citas-age" name="age" placeholder="Ej. 4 años / 8 meses" autocomplete="off" required>
+          </div>
+
+          <div class="field">
+            <label for="citas-reason">Motivo</label>
+            <select id="citas-reason" name="reason" required>
+              <option value="Cita presencial">Cita presencial</option>
+              <option value="Consulta en línea nocturna">Consulta en línea nocturna</option>
+              <option value="Orientación general">Orientación general</option>
+            </select>
+          </div>
+
+          <p id="error-citas" class="form-error" role="alert" hidden></p>
+
+          <p class="privacy-note" data-privacy-note>
+            No almacenamos tus datos; solo redactamos tu mensaje hacia WhatsApp.
+          </p>
+
+          <button type="submit" class="btn btn-whatsapp btn-full" data-umami-event="whatsapp-citas">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Continuar en WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Facturación (CFDI) -->
+  <div id="modal-facturacion" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cfdi-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-cfdi-title" class="modal-title">Facturación (CFDI)</h3>
+          <span id="modal-cfdi-tag" class="hours-pill">L–V 9:00–18:00 · CFDI D01 · Solo mes en curso</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="form-facturacion" class="modal-form" novalidate>
+          <div class="field">
+            <label for="cfdi-patient">Nombre del paciente</label>
+            <input type="text" id="cfdi-patient" name="patient" placeholder="Ej. Sofía Hernández López" autocomplete="off" required>
+          </div>
+
+          <div class="field">
+            <label for="cfdi-email">Correo para factura</label>
+            <input type="email" id="cfdi-email" name="email" placeholder="nombre@correo.com" inputmode="email" autocomplete="off" required>
           </div>
 
           <fieldset class="field fieldset-clean">
             <legend>Método de pago</legend>
             <div class="segmented-group" role="radiogroup" aria-label="Método de pago">
               <label class="segmented-option">
-                <input type="radio" name="paymentMethod" value="Efectivo" checked>
-                <span>Efectivo</span>
+                <input type="radio" name="paymentMethod" value="Tarjeta" checked>
+                <span>Tarjeta</span>
               </label>
               <label class="segmented-option">
-                <input type="radio" name="paymentMethod" value="Tarjeta">
-                <span>Tarjeta</span>
+                <input type="radio" name="paymentMethod" value="Efectivo">
+                <span>Efectivo</span>
               </label>
               <label class="segmented-option">
                 <input type="radio" name="paymentMethod" value="Transferencia">
@@ -559,40 +545,36 @@
             </div>
           </fieldset>
 
-          <div class="checklist-box">
-            <p class="checklist-heading">Recuerda adjuntar en el chat de WhatsApp:</p>
-            <label class="check-item">
-              <input type="checkbox" id="cfdi-check-csf">
-              <span><strong>Constancia de Situación Fiscal (CSF) actualizada</strong></span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="cfdi-check-receipt">
-              <span><strong>Foto del recibo</strong> de pago o comprobante</span>
-            </label>
+          <div class="info-callout">
+            <p id="modal-cfdi-reminder">
+              Ten a la mano tu CSF actualizada y foto del recibo para adjuntarlos en el chat.
+            </p>
           </div>
 
-          <p class="privacy-note" id="modal-cfdi-privacy">
-            Esta tarjeta no almacena ningún dato; la información se redacta localmente en tu dispositivo para enviarse directo al WhatsApp oficial.
+          <p id="error-facturacion" class="form-error" role="alert" hidden></p>
+
+          <p class="privacy-note" data-privacy-note>
+            No almacenamos tus datos; solo redactamos tu mensaje hacia WhatsApp.
           </p>
 
           <button type="submit" class="btn btn-whatsapp btn-full" data-umami-event="whatsapp-facturacion">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
             </svg>
-            <span>Enviar solicitud por WhatsApp</span>
+            <span>Enviar por WhatsApp</span>
           </button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Modal 2: Informes Médicos (Seguros GMM) -->
+  <!-- Modal 3: Informes Médicos (Seguros) -->
   <div id="modal-seguros" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-seguros-title" hidden>
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3 id="modal-seguros-title" class="modal-title">Informes Médicos (Seguros GMM)</h3>
-          <span id="modal-seguros-hours" class="hours-pill">Atención administrativa: L–V 9:00 a 18:00 hrs</span>
+          <h3 id="modal-seguros-title" class="modal-title">Informes Médicos (Seguros)</h3>
+          <span id="modal-seguros-tag" class="hours-pill">L–V 9:00–18:00</span>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -605,40 +587,139 @@
       <div class="modal-body">
         <form id="form-seguros" class="modal-form" novalidate>
           <div class="field">
-            <label for="gmm-patient">Nombre completo del paciente</label>
-            <input type="text" id="gmm-patient" name="patient" placeholder="Ej. Mateo García Pérez" autocomplete="off">
+            <label for="gmm-patient">Nombre del paciente</label>
+            <input type="text" id="gmm-patient" name="patient" placeholder="Ej. Mateo García Pérez" autocomplete="off" required>
           </div>
 
           <div class="field">
             <label for="gmm-insurer">Aseguradora</label>
-            <input type="text" id="gmm-insurer" name="insurer" placeholder="Ej. GNP, AXA, MetLife, Monterrey..." autocomplete="off">
+            <input type="text" id="gmm-insurer" name="insurer" placeholder="Ej. GNP, AXA, MetLife, Monterrey..." autocomplete="off" required>
           </div>
 
           <div class="field">
-            <label for="gmm-date">Fecha de estancia o consulta</label>
-            <input type="date" id="gmm-date" name="date" autocomplete="off">
+            <label for="gmm-date">Fecha de estancia/consulta</label>
+            <input type="date" id="gmm-date" name="date" autocomplete="off" required>
           </div>
 
-          <p class="privacy-note" id="modal-seguros-privacy">
-            Esta tarjeta no almacena ningún dato; la información se redacta localmente en tu dispositivo para enviarse directo al WhatsApp oficial.
+          <p id="error-seguros" class="form-error" role="alert" hidden></p>
+
+          <p class="privacy-note" data-privacy-note>
+            No almacenamos tus datos; solo redactamos tu mensaje hacia WhatsApp.
           </p>
 
           <button type="submit" class="btn btn-whatsapp btn-full" data-umami-event="whatsapp-seguros">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
             </svg>
-            <span>Solicitar informe por WhatsApp</span>
+            <span>Solicitar por WhatsApp</span>
           </button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Modal 3: Código QR -->
+  <!-- Modal 4: Interconsulta (Soy Pediatra) -->
+  <div id="modal-interconsulta" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-interconsulta-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-interconsulta-title" class="modal-title">Interconsulta (Soy Pediatra)</h3>
+          <span id="modal-interconsulta-tag" class="hours-pill">Dirección de Enlace · Colegas</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="form-interconsulta" class="modal-form" novalidate>
+          <div class="field">
+            <label for="inter-doctor">Nombre del médico</label>
+            <input type="text" id="inter-doctor" name="doctor" placeholder="Ej. Dr. Carlos Mendoza" autocomplete="off" required>
+          </div>
+
+          <div class="field">
+            <label for="inter-specialty">Especialidad</label>
+            <input type="text" id="inter-specialty" name="specialty" placeholder="Ej. Pediatría / Neonatología" autocomplete="off" required>
+          </div>
+
+          <div class="field">
+            <label for="inter-hospital">Hospital / Consultorio</label>
+            <input type="text" id="inter-hospital" name="hospital" placeholder="Ej. Hospital San Javier / Torre Médica" autocomplete="off" required>
+          </div>
+
+          <p id="error-interconsulta" class="form-error" role="alert" hidden></p>
+
+          <p class="privacy-note" data-privacy-note>
+            No almacenamos tus datos; solo redactamos tu mensaje hacia WhatsApp.
+          </p>
+
+          <button type="submit" class="btn btn-whatsapp btn-full" data-umami-event="whatsapp-interconsulta">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Contactar por WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Correo Electrónico -->
+  <div id="modal-correo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-correo-title" hidden>
+    <div class="modal-sheet modal-sheet-center">
+      <div class="modal-header">
+        <h3 id="modal-correo-title" class="modal-title">Correo Electrónico</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body correo-body">
+        <div class="email-chip-box">
+          <span id="email-display" class="email-address">pediacritica@gmail.com</span>
+        </div>
+
+        <a
+          id="btn-send-email"
+          href="mailto:pediacritica@gmail.com?subject=Solicitud%20de%20informaci%C3%B3n%20%E2%80%93%20Instituto%20Pediacr%C3%ADtica"
+          class="btn btn-primary btn-full"
+          data-umami-event="enviar-correo"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>Escribir correo</span>
+        </a>
+
+        <button
+          type="button"
+          id="btn-copy-email"
+          class="btn btn-secondary btn-full"
+          data-umami-event="copiar-correo"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Copiar correo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Compartir y Código QR -->
   <div id="modal-qr" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-qr-title" hidden>
     <div class="modal-sheet modal-sheet-center">
       <div class="modal-header">
-        <h3 id="modal-qr-title" class="modal-title">Código QR de la Tarjeta</h3>
+        <h3 id="modal-qr-title" class="modal-title">Compartir y Código QR</h3>
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
@@ -652,19 +733,35 @@
         <div id="qr-container" class="qr-frame" aria-label="Código QR escaneable"></div>
         <p id="qr-url-preview" class="qr-url"></p>
 
+        <button
+          type="button"
+          id="btn-share"
+          class="btn btn-primary btn-full"
+          data-umami-event="compartir-tarjeta"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Compartir tarjeta</span>
+        </button>
+
         <div class="grid-2 qr-actions">
-          <button type="button" id="btn-download-qr" class="btn btn-primary btn-compact">
-            Descargar QR
-          </button>
           <button type="button" id="btn-copy-url" class="btn btn-secondary btn-compact">
             Copiar enlace
+          </button>
+          <button type="button" id="btn-download-qr" class="btn btn-secondary btn-compact">
+            Descargar QR
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 4: Aviso de Privacidad (placeholder LFPDPPP) -->
+  <!-- Modal 7: Aviso de Privacidad (placeholder LFPDPPP) -->
   <div id="modal-privacidad" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-priv-title" hidden>
     <div class="modal-sheet">
       <div class="modal-header">
@@ -681,7 +778,7 @@
           <strong>Instituto Pediacrítica®</strong> (Hospital Puerta de Hierro Andares, Av. Empresarios 150, Zapopan, Jalisco) informa que esta tarjeta digital opera <strong>100% en tu navegador</strong>, sin servidores de recepción ni almacenamiento de datos personales.
         </p>
         <p>
-          Los formularios de Facturación (CFDI) e Informes Médicos (Seguros GMM) únicamente preparan el texto en tu dispositivo para que tú decidas enviarlo directamente por WhatsApp oficial. No utilizamos cookies de seguimiento ni guardamos tu información en almacenamiento local.
+          Todos los formularios (Citas / Orientación, Facturación CFDI, Informes Médicos e Interconsulta) únicamente preparan el texto en tu dispositivo para que tú decidas enviarlo directamente por WhatsApp oficial. No utilizamos cookies de seguimiento ni guardamos tu información en almacenamiento local.
         </p>
         <p class="prose-muted">
           <em>Nota: Enlace al Aviso de Privacidad integral LFPDPPP pendiente de publicación definitiva por la administración del Instituto.</em>

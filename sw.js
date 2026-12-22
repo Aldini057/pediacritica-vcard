@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pediacritica-vcard-v1';
+const CACHE_NAME = 'pediacritica-vcard-v2';
 
 const PRECACHE_ASSETS = [
   './',

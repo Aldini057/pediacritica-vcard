@@ -1,4 +1,4 @@
-# Tarjeta Digital VCard – Instituto Pediacrítica® (Fase 1)
+# Tarjeta Digital VCard – Instituto Pediacrítica® (v2)
 
 Tarjeta digital **mobile-first**, ultraligera y con soporte offline (**PWA**), construida con HTML5 semántico, CSS3 puro y JavaScript ES6+ Vanilla (sin frameworks ni backend).
 
@@ -12,7 +12,7 @@ Tarjeta digital **mobile-first**, ultraligera y con soporte offline (**PWA**), c
 ├── _headers                      # Cabeceras HTTP para Cloudflare Pages (.vcf)
 ├── css/styles.css                # Estilos clínica premium (max-width: 480px)
 ├── js/
-│   ├── app.js                    # Hidratación desde JSON, modales, clipboard, Web Share
+│   ├── app.js                    # Hidratación desde JSON, 4 modales WA, clipboard, Web Share
 │   └── qr.js                     # Generador QR ISO/IEC 18004 puro (SVG + Canvas PNG)
 ├── data/profiles.json            # Fuente de datos modular (instituto + fundador)
 ├── vcf/
@@ -51,4 +51,4 @@ Todos los CTA clave ya incluyen el atributo `data-umami-event="..."`. Para activ
 
 - **Build command:** *(vacío — sitio estático)*
 - **Build output directory:** `/`
-- El archivo `_headers` en la raíz configura `Content-Type: text/vcard; charset=utf-8` y `Content-Disposition: attachment` para `/vcf/*.vcf`, y deshabilita el caché HTTP en `/sw.js`.
+- El archivo `_headers` en la raíz configura `Content-Type: text/vcard; charset=utf-8` y `Content-Disposition: inline` para `/vcf/*.vcf` (para abrir la ficha de contacto directamente en iOS Safari), y deshabilita el caché HTTP en `/sw.js`.

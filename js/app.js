@@ -27,7 +27,7 @@ function formatDateMx(isoDate) {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
-function showToast(message) {
+function showToast(message, duration = 2600) {
   const toast = $('toast');
   if (!toast) return;
   toast.textContent = message;
@@ -35,7 +35,7 @@ function showToast(message) {
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.hidden = true;
-  }, 2400);
+  }, duration);
 }
 
 async function copyText(text, successMsg) {
@@ -72,6 +72,25 @@ function renderList(container, items, itemClass) {
   container.appendChild(frag);
 }
 
+function setFormError(errorId, message, focusEl) {
+  const errEl = $(errorId);
+  if (errEl) {
+    errEl.textContent = message;
+    errEl.hidden = !message;
+  }
+  if (focusEl && typeof focusEl.focus === 'function') {
+    focusEl.focus();
+  }
+}
+
+function clearFormError(errorId) {
+  const errEl = $(errorId);
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.hidden = true;
+  }
+}
+
 function applyProfile(profile) {
   activeProfile = profile;
   document.title = `${profile.title} · Tarjeta Digital 24/7`;
@@ -102,7 +121,7 @@ function applyProfile(profile) {
     roleTag.hidden = true;
     if (switcherLink) {
       switcherLink.href = './?perfil=dr-luis-ruben-miranda';
-      switcherLink.textContent = 'Ver demo Fase 2: Perfil de cortesía del Fundador →';
+      switcherLink.textContent = 'Ver demo: Perfil del Fundador →';
     }
   }
 
@@ -113,40 +132,40 @@ function applyProfile(profile) {
   const badgeText = (profile.badge || '').replace(/^★\s*/, '');
   $('profile-badge').textContent = badgeText;
 
-  // Static vCard links (both hero and sticky bar)
+  // vCard links (NO download attribute so iOS Safari opens inline preview)
   const vcfLinks = [$('btn-save-contact'), $('btn-save-contact-sticky')];
   for (const link of vcfLinks) {
     if (!link) continue;
     link.href = profile.vcfUrl;
-    link.setAttribute('download', profile.vcfFileName || 'contacto.vcf');
+    link.removeAttribute('download');
   }
 
-  // Emergency & Directions
+  // Emergency & Phone bar
   $('btn-emergency-call').href = profile.emergencyPhoneHref;
   $('emergency-phone-display').textContent = profile.emergencyPhoneDisplay;
-  $('emergency-micro-notice').textContent = profile.emergencyMicroNotice;
-  $('btn-maps').href = profile.googleMapsUrl;
-  $('btn-waze').href = profile.wazeUrl;
-  $('directions-note').textContent = profile.directionsNote;
+  $('phone-inline-link').href = profile.emergencyPhoneHref;
+  $('phone-inline-number').textContent = profile.emergencyPhoneDisplay;
 
-  // WhatsApp & Actions
-  $('btn-whatsapp-citas').href = buildWaUrl(profile.whatsappNumber, profile.whatsappCitasMessage);
-  $('btn-interconsulta').href = buildWaUrl(profile.whatsappNumber, profile.whatsappInterconsultaMessage);
-  $('cfdi-hours-label').textContent = profile.adminHours;
-  $('seguros-hours-label').textContent = profile.adminHours;
-  $('modal-cfdi-hours').textContent = profile.adminHours;
-  $('modal-seguros-hours').textContent = profile.adminHours;
-  $('modal-cfdi-notice').textContent = profile.cfdiNotice;
-  $('modal-cfdi-privacy').textContent = profile.privacyLegend;
-  $('modal-seguros-privacy').textContent = profile.privacyLegend;
+  // Maps, Reviews & Web tiles
+  $('tile-ubicacion').href = profile.googleMapsUrl;
+  $('tile-opiniones').href = profile.googleReviewsUrl;
+  $('trust-badge').href = profile.googleReviewsUrl;
+  $('tile-web').href = profile.social.website;
 
-  // Email
+  // Email modal
   $('email-display').textContent = profile.email;
   $('btn-send-email').href = buildMailtoUrl(profile.email, profile.emailSubject, profile.emailBody);
 
-  // Google Reviews
-  $('btn-reviews').href = profile.googleReviewsUrl;
-  $('trust-badge').href = profile.googleReviewsUrl;
+  // Modal tags, reminder & privacy notes
+  if (profile.cfdiTag) $('modal-cfdi-tag').textContent = profile.cfdiTag;
+  if (profile.cfdiReminder) $('modal-cfdi-reminder').textContent = profile.cfdiReminder;
+  if (profile.segurosTag) $('modal-seguros-tag').textContent = profile.segurosTag;
+  if (profile.interconsultaTag) $('modal-interconsulta-tag').textContent = profile.interconsultaTag;
+  if (profile.privacyLegend) {
+    document.querySelectorAll('[data-privacy-note]').forEach((el) => {
+      el.textContent = profile.privacyLegend;
+    });
+  }
 
   // Accordions
   $('services-count').textContent = String(profile.services247.length);
@@ -155,7 +174,6 @@ function applyProfile(profile) {
   renderList($('subspecialties-list'), profile.subspecialties, 'chip');
 
   // Social & Legal
-  $('link-website').href = profile.social.website;
   $('link-instagram').href = profile.social.instagram;
   $('link-facebook').href = profile.social.facebook;
   $('office-phone-link').href = profile.officePhoneHref;
@@ -171,13 +189,19 @@ function openModal(modalId) {
   modal.hidden = false;
   document.body.classList.add('modal-open');
 
+  // Clear any prior validation banner when opening
+  modal.querySelectorAll('.form-error').forEach((errEl) => {
+    errEl.textContent = '';
+    errEl.hidden = true;
+  });
+
   if (modalId === 'modal-qr') {
     const currentUrl = window.location.href;
-    $('qr-container').innerHTML = renderQrSvg(currentUrl, 216, 3, '#0B3B60');
+    $('qr-container').innerHTML = renderQrSvg(currentUrl, 200, 3, '#0B3B60');
     $('qr-url-preview').textContent = currentUrl;
   }
 
-  const focusTarget = modal.querySelector('input, button, a');
+  const focusTarget = modal.querySelector('input, select, button, a');
   if (focusTarget) focusTarget.focus();
 }
 
@@ -220,60 +244,192 @@ function setupModals() {
   });
 }
 
+function getProfilePrefix() {
+  return activeProfile && activeProfile.isDoctor ? `${activeProfile.title} / ` : '';
+}
+
+function wireErrorClear(form, errorId) {
+  form.querySelectorAll('input, select').forEach((control) => {
+    control.addEventListener('input', () => clearFormError(errorId));
+    control.addEventListener('change', () => clearFormError(errorId));
+  });
+}
+
 function setupForms() {
+  // 1. Citas / Orientación
+  const citasForm = $('form-citas');
+  if (citasForm) {
+    wireErrorClear(citasForm, 'error-citas');
+    citasForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!activeProfile) return;
+
+      const patientEl = $('citas-patient');
+      const ageEl = $('citas-age');
+      const reasonEl = $('citas-reason');
+
+      const patient = patientEl.value.trim();
+      const age = ageEl.value.trim();
+      const reason = reasonEl.value;
+
+      if (!patient) {
+        setFormError('error-citas', 'Ingresa el nombre del paciente.', patientEl);
+        return;
+      }
+      if (!age) {
+        setFormError('error-citas', 'Ingresa la edad del paciente.', ageEl);
+        return;
+      }
+
+      const message = `Hola ${getProfilePrefix()}Instituto Pediacrítica, solicito ${reason} para el paciente ${patient} (${age}).`;
+      window.open(buildWaUrl(activeProfile.whatsappNumber, message), '_blank', 'noopener,noreferrer');
+      citasForm.reset();
+      clearFormError('error-citas');
+      closeModal($('modal-citas'));
+    });
+  }
+
+  // 2. Facturación (CFDI)
   const cfdiForm = $('form-facturacion');
   if (cfdiForm) {
+    wireErrorClear(cfdiForm, 'error-facturacion');
     cfdiForm.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!activeProfile) return;
 
-      const patient = $('cfdi-patient').value.trim() || '___';
-      const email = $('cfdi-email').value.trim() || '___';
+      const patientEl = $('cfdi-patient');
+      const emailEl = $('cfdi-email');
       const methodInput = cfdiForm.querySelector('input[name="paymentMethod"]:checked');
-      const paymentMethod = methodInput ? methodInput.value : '___';
-      const csfReady = $('cfdi-check-csf').checked ? 'Sí, la adjunto aquí' : 'Pendiente de adjuntar';
-      const receiptReady = $('cfdi-check-receipt').checked ? 'Sí, la adjunto aquí' : 'Pendiente de adjuntar';
+
+      const patient = patientEl.value.trim();
+      const email = emailEl.value.trim();
+      const paymentMethod = methodInput ? methodInput.value : 'Tarjeta';
+
+      if (!patient) {
+        setFormError('error-facturacion', 'Ingresa el nombre del paciente.', patientEl);
+        return;
+      }
+      if (!email || !emailEl.checkValidity()) {
+        setFormError('error-facturacion', 'Ingresa un correo electrónico válido para tu factura.', emailEl);
+        return;
+      }
 
       const message = [
-        `Hola ${activeProfile.isDoctor ? `${activeProfile.title} / ` : ''}Instituto Pediacrítica, solicito facturación (CFDI):`,
+        `Hola ${getProfilePrefix()}Instituto Pediacrítica, solicito facturación (CFDI D01):`,
         `• Paciente: ${patient}`,
-        `• Correo para envío: ${email}`,
+        `• Correo: ${email}`,
         `• Método de pago: ${paymentMethod}`,
-        '• Uso de CFDI: D01 (Honorarios médicos y gastos hospitalarios)',
-        `• Constancia de Situación Fiscal (CSF): ${csfReady}`,
-        `• Foto del recibo: ${receiptReady}`,
+        'Adjunto mi CSF actualizada y foto del recibo.',
       ].join('\n');
 
       window.open(buildWaUrl(activeProfile.whatsappNumber, message), '_blank', 'noopener,noreferrer');
+      cfdiForm.reset();
+      clearFormError('error-facturacion');
       closeModal($('modal-facturacion'));
     });
   }
 
+  // 3. Informes Médicos (Seguros)
   const gmmForm = $('form-seguros');
   if (gmmForm) {
+    wireErrorClear(gmmForm, 'error-seguros');
     gmmForm.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!activeProfile) return;
 
-      const patient = $('gmm-patient').value.trim() || '___';
-      const insurer = $('gmm-insurer').value.trim() || '___';
-      const dateRaw = $('gmm-date').value;
-      const dateText = dateRaw ? formatDateMx(dateRaw) : '___';
+      const patientEl = $('gmm-patient');
+      const insurerEl = $('gmm-insurer');
+      const dateEl = $('gmm-date');
+
+      const patient = patientEl.value.trim();
+      const insurer = insurerEl.value.trim();
+      const dateRaw = dateEl.value;
+
+      if (!patient) {
+        setFormError('error-seguros', 'Ingresa el nombre del paciente.', patientEl);
+        return;
+      }
+      if (!insurer) {
+        setFormError('error-seguros', 'Ingresa el nombre de la aseguradora.', insurerEl);
+        return;
+      }
+      if (!dateRaw) {
+        setFormError('error-seguros', 'Selecciona la fecha de estancia o consulta.', dateEl);
+        return;
+      }
 
       const message = [
-        `Hola ${activeProfile.isDoctor ? `${activeProfile.title} / ` : ''}Instituto Pediacrítica, solicito Informe Médico (Seguro GMM):`,
-        `• Nombre del paciente: ${patient}`,
+        `Hola ${getProfilePrefix()}Instituto Pediacrítica, solicito Informe Médico (Seguro GMM):`,
+        `• Paciente: ${patient}`,
         `• Aseguradora: ${insurer}`,
-        `• Fecha de estancia/consulta: ${dateText}`,
+        `• Fecha de estancia/consulta: ${formatDateMx(dateRaw)}`,
       ].join('\n');
 
       window.open(buildWaUrl(activeProfile.whatsappNumber, message), '_blank', 'noopener,noreferrer');
+      gmmForm.reset();
+      clearFormError('error-seguros');
       closeModal($('modal-seguros'));
+    });
+  }
+
+  // 4. Interconsulta (Soy Pediatra)
+  const interForm = $('form-interconsulta');
+  if (interForm) {
+    wireErrorClear(interForm, 'error-interconsulta');
+    interForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!activeProfile) return;
+
+      const doctorEl = $('inter-doctor');
+      const specialtyEl = $('inter-specialty');
+      const hospitalEl = $('inter-hospital');
+
+      const doctorName = doctorEl.value.trim();
+      const specialty = specialtyEl.value.trim();
+      const hospital = hospitalEl.value.trim();
+
+      if (!doctorName) {
+        setFormError('error-interconsulta', 'Ingresa tu nombre completo.', doctorEl);
+        return;
+      }
+      if (!specialty) {
+        setFormError('error-interconsulta', 'Ingresa tu especialidad médica.', specialtyEl);
+        return;
+      }
+      if (!hospital) {
+        setFormError('error-interconsulta', 'Ingresa tu hospital o consultorio.', hospitalEl);
+        return;
+      }
+
+      const message = activeProfile.isDoctor
+        ? `Hola ${activeProfile.title} (Dirección de Enlace · Instituto Pediacrítica), soy ${doctorName} (${specialty}), de ${hospital}. Solicito interconsulta médica.`
+        : `Hola Dirección de Enlace de Instituto Pediacrítica, soy ${doctorName} (${specialty}), de ${hospital}. Solicito interconsulta médica.`;
+
+      window.open(buildWaUrl(activeProfile.whatsappNumber, message), '_blank', 'noopener,noreferrer');
+      interForm.reset();
+      clearFormError('error-interconsulta');
+      closeModal($('modal-interconsulta'));
     });
   }
 }
 
 function setupActions() {
+  // Subtle toast when opening inline vCard (do NOT preventDefault)
+  [$('btn-save-contact'), $('btn-save-contact-sticky')].forEach((link) => {
+    if (!link) return;
+    link.addEventListener('click', () => {
+      showToast("Abriendo contacto... En Android toca 'Abrir' si aparece abajo", 4200);
+    });
+  });
+
+  // Secondary 1-tap copy phone button
+  $('btn-copy-phone').addEventListener('click', () => {
+    const numberToCopy = activeProfile
+      ? activeProfile.emergencyPhoneCopy || activeProfile.emergencyPhoneDisplay
+      : '+52 33 1769 3893';
+    copyText(numberToCopy, 'Número copiado: 33 1769 3893');
+  });
+
   $('btn-copy-email').addEventListener('click', () => {
     const email = activeProfile ? activeProfile.email : 'pediacritica@gmail.com';
     copyText(email, 'Correo copiado');
